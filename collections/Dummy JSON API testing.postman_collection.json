@@ -118,17 +118,16 @@
                 {
                   "listen": "prerequest",
                   "script": {
+                    "type": "text/javascript",
                     "exec": [
                       "console.clear();"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
+                    ]
                   }
                 },
                 {
                   "listen": "test",
                   "script": {
+                    "type": "text/javascript",
                     "exec": [
                       "pm.test(\"Status code is 200\", () => {",
                       "    pm.response.to.have.status(200);",
@@ -173,11 +172,10 @@
                       "    ",
                       "})",
                       "",
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
+                      "/*pm.test(\"Response matches schema\", () => {",
+                      "pm.response.to.have.jsonSchema(schema);",
+                      "});*/"
+                    ]
                   }
                 }
               ],
@@ -912,6 +910,7 @@
                 {
                   "listen": "test",
                   "script": {
+                    "type": "text/javascript",
                     "exec": [
                       "pm.test(\"Status code is 400\", () => {",
                       "    pm.response.to.have.status(400);",
@@ -929,13 +928,9 @@
                       "//Validating the expected error message is displayed.",
                       "pm.test(\"expected error message is displayed\", () => {",
                       "",
-                      "    pm.expect(response.message).to.eql(\"Invalid 'skip' - must be a number\");",
-                      "});",
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
+                      "    pm.expect(response.message).to.be.equal(\"Invalid 'skip' - should be a positive number\");",
+                      "});"
+                    ]
                   }
                 }
               ],
@@ -961,18 +956,8 @@
                   ],
                   "query": [
                     {
-                      "key": "select",
-                      "value": "title,description,price",
-                      "disabled": true
-                    },
-                    {
                       "key": "skip",
                       "value": "abc"
-                    },
-                    {
-                      "key": "limit",
-                      "value": "-",
-                      "disabled": true
                     }
                   ]
                 }
@@ -985,6 +970,7 @@
                 {
                   "listen": "test",
                   "script": {
+                    "type": "text/javascript",
                     "exec": [
                       "pm.test(\"Status code is 400\", () => {",
                       "    pm.response.to.have.status(400);",
@@ -1002,12 +988,9 @@
                       "//Validating the expected error message is displayed.",
                       "pm.test(\"expected error message is displayed\", () => {",
                       "",
-                      "    pm.expect(response.message).to.eql(\"Invalid 'limit' - must be a number\")",
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
+                      "    pm.expect(response.message).to.be.equal(\"Invalid 'limit' - should be a positive number\");",
+                      "});"
+                    ]
                   }
                 }
               ],
